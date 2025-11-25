@@ -1,0 +1,16 @@
+/* site.css - Minimal custom styles - Use Bootstrap utility classes primarily */
+/* Per project guidelines: Use Bootstrap classes whenever possible */
+
+/* Custom CSS Variables */
+:root {
+  --bs-primary-rgb: 102, 126, 234;
+  --bs-secondary-rgb: 118, 75, 162;
+}
+
+/* Custom gradient for card headers - reusable component */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* Only essential custom styles that Bootstrap doesn't provide */
+/* All other styling should be done with Bootstrap utility classes */

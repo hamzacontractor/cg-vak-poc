@@ -1,0 +1,72 @@
+﻿@model POC.MVC.Models.TextViewModel
+@inject IConfiguration Configuration
+@using POC.Domain.Constants
+
+@{
+    ViewData["Title"] = "Text Echo Service";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <!-- Header Section -->
+            <div class="text-center mb-3">
+                <h1 class="display-8 fw-bold text-primary mb-3">
+                    <i class="bi bi-chat-dots-fill me-2"></i>@ViewData["Title"]
+                </h1>
+            </div>
+
+            <!-- Main Card -->
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-body p-4 p-md-5">
+                    <!-- Input Form -->
+                    <form id="echoForm" data-api-url="@Configuration["ApiBaseUrl"]">
+                        <div class="mb-4">
+                            <textarea asp-for="Text" id="textInput"
+                                class="form-control form-control-lg shadow-sm echo-textarea" rows="4"
+                                      placeholder="Type your message here... (@TextValidationConstants.AlphanumericPatternDescription)"
+                                maxlength="@TextValidationConstants.MaxTextLength"></textarea>
+                            <div class="d-flex justify-content-end mt-2">
+                                <small id="charCount" class="text-muted fw-bold">
+                                    <span id="currentCount">0</span>/@TextValidationConstants.MaxTextLength
+                                </small>
+                            </div>
+                            <span asp-validation-for="Text" class="text-danger"></span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                            <button type="button" id="clearBtn" class="btn btn-outline-secondary px-5">
+                                <i class="bi bi-x-circle me-2"></i>Clear
+                            </button>
+                            <button type="submit" id="submitBtn" class="btn btn-primary px-5 shadow-sm">
+                                <i class="bi bi-send-fill me-2"></i>
+                                <span id="btnText">Send Message</span>
+                                <span id="btnSpinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status"
+                                    aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Response Section -->
+                    <div id="responseSection" class="mt-5 d-none">
+                        <div class="border-top pt-4">
+                            <h5 class="fw-bold mb-3">
+                                <i class="bi bi-megaphone-fill me-2 text-success"></i>Echo Response
+                            </h5>
+                            <div id="responseContent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="~/js/Home/Index.js" asp-append-version="true"></script>
+}
